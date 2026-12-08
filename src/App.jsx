@@ -3,7 +3,7 @@ import {Stage,Layer,Image as KImage, Group, Path, Rect, Text, Transformer, Ellip
 import Konva from 'konva';
 import './index.css';
 import MaskEditor from './MaskEditor';
-import OfflineStatus from './OfflineStatus';
+import OfflineStatus from "./OfflineStatus.jsx";
 import StudioDialog from './StudioDialog';
 import TextBoxPanel from './TextBoxPanel';
 import {getTextBoxes,newTextBox,textAttrs} from './textBoxes';
