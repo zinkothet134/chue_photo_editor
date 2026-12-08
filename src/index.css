@@ -1,0 +1,59 @@
+*{box-sizing:border-box}body{margin:0;background:#111a17;color:#ecf0ed;font:15px system-ui,sans-serif}header{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid #33423a;gap:12px}h1{font-size:24px;margin:4px 0}small{color:#e4bc50;letter-spacing:2px;font-size:10px}h2{font-size:16px;margin:0 0 16px}.workspace{display:grid;grid-template-columns:230px minmax(0,1fr) 245px;min-height:85vh}aside{padding:18px;background:#1b2822;display:flex;flex-direction:column;gap:12px}.center{padding:24px;min-width:0;text-align:center}.canvasWrap{width:100%;display:flex;justify-content:center}.canvas{background:repeating-conic-gradient(#d3d3d3 0% 25%,#fff 0% 50%) 0 0/20px 20px;box-shadow:0 8px 35px #0005;touch-action:none}button,select{background:#2c3c33;color:#f1f4f1;border:1px solid #45584a;padding:10px;border-radius:8px;font:inherit;cursor:pointer}button:disabled{opacity:.45;cursor:default}.primary{background:#efc74e;color:#17281e;font-weight:700;border:0}.upload{display:block;padding:14px;border:1px dashed #7d967e;border-radius:8px;text-align:center;cursor:pointer;color:#efc74e}.upload input{display:none}label{display:flex;flex-direction:column;gap:8px;font-size:13px}.check{flex-direction:row;align-items:center}input[type=range]{width:100%;accent-color:#efc74e}input[type=color]{width:100%;height:34px;background:none;border:0}.muted{color:#a5b4aa;font-size:12px;line-height:1.5}.library{display:grid;gap:8px}.library button{display:flex;align-items:center;gap:8px;text-align:left;min-width:0}.library img{width:48px;height:48px;object-fit:cover;border-radius:4px}.library span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chosen{outline:2px solid #efc74e}@media(max-width:1000px){.workspace{grid-template-columns:180px minmax(0,1fr)}.workspace aside:last-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.center{padding:12px}}@media(max-width:600px){.workspace{display:flex;flex-direction:column}.library{display:flex;overflow-x:auto}.library button{min-width:140px}header{padding:12px}h1{font-size:19px}}
+.editor-section{display:flex;flex-direction:column;gap:10px;border-top:1px solid #45584a;padding-top:14px}.editor-section h3{margin:0;font-size:14px;color:#efc74e}.button-pair{display:flex;gap:8px}.button-pair button{flex:1}textarea{width:100%;resize:vertical;background:#2c3c33;border:1px solid #45584a;color:#f1f4f1;padding:8px;border-radius:6px;font:inherit}.editor-section label{text-transform:capitalize}
+
+/* Phase 2A.1: independently scrolling workspace panels */
+html, body, #root { height: 100%; min-height: 0; }
+#root > main { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+#root > main > header { flex: 0 0 auto; }
+.workspace { flex: 1 1 0; min-height: 0; overflow: hidden; grid-template-columns: 230px minmax(0,1fr) 285px; }
+.workspace > aside { min-height: 0; min-width: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior-y: contain; scrollbar-width: thin; scrollbar-color: #62796a #1b2822; }
+.workspace > aside > * { flex-shrink: 0; }
+.workspace > .center { min-height: 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+.center .canvasWrap { flex: 1 1 0; min-height: 0; align-items: center; }
+.center > .muted { flex: 0 0 auto; margin: 12px 0 0; }
+.workspace > aside:last-child { grid-column: auto; display: flex; }
+@media (max-width: 1100px) and (min-width: 701px) {
+  .workspace { grid-template-columns: 165px minmax(0,1fr) 235px; }
+  .workspace > aside { padding: 12px; }
+  .workspace > .center { padding: 12px; }
+}
+@media (max-width: 700px) {
+  .workspace { display: flex; flex-direction: column; }
+  .workspace > aside:first-child { flex: 0 0 auto; max-height: 24dvh; padding: 10px; gap: 6px; }
+  .workspace > aside:first-child h2, .workspace > aside:first-child p { margin: 0; }
+  .workspace > aside:first-child .upload { padding: 6px; }
+  .library { display: flex; overflow-x: auto; padding: 3px; }
+  .library button { min-width: 140px; }
+  .workspace > .center { flex: 1 1 0; padding: 8px; }
+  .workspace > aside:last-child { flex: 0 0 32%; padding: 12px; }
+  .center > .muted { margin: 5px 0 0; font-size: 10px; }
+  header { padding: 10px 12px; }
+  h1 { font-size: 19px; }
+}
+
+/* Phase 3: local saved designs */
+.storage-panel{display:flex;flex-direction:column;border:1px solid #45584a;border-radius:8px;padding:10px;min-width:0}
+.storage-panel summary{cursor:pointer;color:#efc74e;font-weight:600;font-size:13px}
+.storage-panel[open]>*:not(summary){margin-top:8px;width:100%}
+.storage-panel input[type=text]{width:100%;min-width:0;background:#2c3c33;color:#f1f4f1;border:1px solid #45584a;padding:8px;border-radius:6px;font:inherit}
+.storage-panel select{width:100%;min-width:0;font-size:12px}
+.storage-panel button{font-size:12px;padding:8px}
+.storage-error,.storage-ok{font-size:12px;overflow-wrap:anywhere}.storage-error{color:#ffb4a8}.storage-ok{color:#a8e2bb}
+.storage-busy{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#111a17d9;color:#efc74e;font-weight:600}
+/* Phase 4: export controls, independent of workspace scrolling */
+.export-overlay{position:fixed;inset:0;z-index:900;background:#0009;display:grid;place-items:center;padding:16px}
+.export-dialog{background:#1b2822;border:1px solid #45584a;border-radius:12px;padding:20px;width:min(460px,100%);max-height:90dvh;overflow:auto;display:flex;flex-direction:column;gap:12px;box-shadow:0 16px 60px #0008}
+.export-dialog h2{margin:0;font-size:20px}.export-dialog input:not([type=range]){width:100%;min-width:0;background:#2c3c33;color:#f1f4f1;border:1px solid #45584a;padding:10px;border-radius:6px;font:inherit}.export-dialog .button-pair>label{flex:1;min-width:0}.export-dialog select{width:100%}.export-dialog p{margin:0}
+/* Phase 5 */
+.header-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.export-fields{display:flex;flex-direction:column;gap:12px;border:0;padding:0;margin:0;min-width:0}.batch-selection{display:grid;gap:8px}.batch-list{max-height:160px;overflow:auto;display:grid;gap:6px}.batch-list .check{min-width:0}.export-dialog .batch-list input[type=checkbox]{width:auto;flex:0 0 auto;accent-color:#efc74e}.batch-list img{width:34px;height:34px;object-fit:cover;border-radius:4px}.batch-list span{overflow-wrap:anywhere;min-width:0}.export-dialog progress{width:100%;accent-color:#efc74e}@media(max-width:600px){.header-actions button{font-size:12px;padding:7px}}
+/* Phase 6: AI controls and manual alpha-mask editing */
+.ai-section{display:flex;flex-direction:column;gap:8px;border:1px solid #526c59;border-radius:8px;padding:10px}.ai-section h3{color:#efc74e}.ai-section p{overflow-wrap:anywhere}.ai-overlay{z-index:950}.ai-overlay progress{width:100%;accent-color:#efc74e}.mask-dialog{width:min(800px,100%)}.mask-preview{position:relative;display:flex;justify-content:center;align-items:center;min-height:0;overflow:hidden;background:repeating-conic-gradient(#eee 0% 25%,#bbb 0% 50%) 0 0/20px 20px;border-radius:5px}.mask-preview canvas{display:block;width:auto;height:auto;max-width:100%;max-height:48dvh;touch-action:none;cursor:crosshair}.mask-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}.mask-dialog .button-pair{flex-wrap:wrap}.mask-dialog input[type=range]{width:100%}
+/* Phase 6B: zoomable mask editor; preserve scrollable workspace */
+.mask-dialog-v2{width:min(860px,100%)}
+.mask-viewport{height:clamp(150px,40dvh,500px);flex:0 0 auto;overflow:auto;overscroll-behavior:contain;border-radius:5px;background:repeating-conic-gradient(#eee 0% 25%,#bbb 0% 50%) 0 0/20px 20px;scrollbar-width:thin;}
+.mask-stage{display:flex;align-items:center;justify-content:center;min-width:100%;min-height:100%;}
+.mask-stage canvas{display:block;flex:none;max-width:none;max-height:none;}
+.mask-pan{touch-action:pan-x pan-y;cursor:grab;}.mask-pan:active{cursor:grabbing;}
+.mask-dialog-v2 .button-pair button{min-width:0;white-space:normal;}
+/* Phase 6C: cloud output controls */
+.drive-panel{display:grid;gap:9px;border:1px solid #526c59;border-radius:8px;padding:12px;min-width:0;overflow-wrap:anywhere}.drive-panel h3{margin:0;color:#efc74e;font-size:14px}.drive-panel .button-pair{flex-wrap:wrap}.drive-link{color:#efc74e;font-size:13px;overflow-wrap:anywhere}.drive-panel button{white-space:normal}
