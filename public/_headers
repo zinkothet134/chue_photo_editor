@@ -1,0 +1,6 @@
+/*
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+/sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache
