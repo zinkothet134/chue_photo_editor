@@ -5,7 +5,13 @@ export function outputName(name, format) {
 export async function renderExport(stage, options) {
   const {width, height, format, quality, fit, matte} = options;
   if (![width,height].every(n => Number.isInteger(n) && n >= 64 && n <= 4096)) throw new Error('Dimensions must be whole numbers from 64 to 4096.');
-  const source = stage.toCanvas({pixelRatio: Math.max(width,height)/stage.width()});
+  // Hide editor-only layers/handles while synchronously capturing the stage.
+  const excluded=[...stage.find('Transformer'),...stage.find('.editor-guides')];
+  const visibility=excluded.map(n=>n.visible());
+  const pixelRatio=(fit==='cover'?Math.max:Math.min)(width/stage.width(),height/stage.height());
+  let source;
+  try {excluded.forEach(n=>n.hide());stage.draw();source=stage.toCanvas({pixelRatio});}
+  finally {excluded.forEach((n,i)=>n.visible(visibility[i]));stage.draw();}
   const canvas = document.createElement('canvas');
   canvas.width = width; canvas.height = height;
   const ctx = canvas.getContext('2d');
