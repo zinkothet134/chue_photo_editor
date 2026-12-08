@@ -57,3 +57,23 @@ html, body, #root { height: 100%; min-height: 0; }
 .mask-dialog-v2 .button-pair button{min-width:0;white-space:normal;}
 /* Phase 6C: cloud output controls */
 .drive-panel{display:grid;gap:9px;border:1px solid #526c59;border-radius:8px;padding:12px;min-width:0;overflow-wrap:anywhere}.drive-panel h3{margin:0;color:#efc74e;font-size:14px}.drive-panel .button-pair{flex-wrap:wrap}.drive-link{color:#efc74e;font-size:13px;overflow-wrap:anywhere}.drive-panel button{white-space:normal}
+
+/* Phase 7: PWA status, safe area and touch layout */
+.offline-panel {border:1px solid #45584a;border-radius:8px;padding:9px;display:grid;gap:6px;font-size:12px;overflow-wrap:anywhere}
+.offline-panel strong {color:#efc74e}
+.offline-panel p {margin:0;font-size:12px;line-height:1.4;color:#a5b4aa}
+.offline-panel button {font-size:12px;padding:7px}
+.offline-panel [data-ready=true] {color:#a8e2bb}
+@supports(padding:env(safe-area-inset-top)){#root>main>header{padding-top:max(10px,env(safe-area-inset-top));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}#root>main{padding-bottom:env(safe-area-inset-bottom)}}
+@media(max-width:700px){.offline-panel{padding:6px}.offline-panel p{font-size:11px}header h1{font-size:17px}.header-actions{gap:4px}}
+
+/* Phase 7A: styled dialogs and multiple product text layers */
+.studio-dialog{position:fixed;inset:0;margin:auto;padding:0;border:1px solid #526c59;border-radius:16px;width:min(440px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;background:#1b2822;color:#ecf0ed;box-shadow:0 24px 80px #0009;}
+.studio-dialog::backdrop{background:#080e0bd1;backdrop-filter:blur(3px)}
+.studio-dialog-inner{display:grid;gap:16px;padding:24px;}
+.studio-dialog-icon{width:42px;height:42px;display:grid;place-items:center;background:#36483a;border:1px solid #62796a;border-radius:50%;font-size:23px;font-weight:700;color:#efc74e;}
+.studio-dialog-icon.success{color:#a8e2bb}.studio-dialog-icon.error,.studio-dialog-icon.danger{color:#ffb4a8;background:#4d2c2a;border-color:#92544f}
+.studio-dialog-copy h2{font-size:21px;margin:0 0 8px;line-height:1.25}.studio-dialog-copy p{margin:0;color:#b9c8be;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;max-height:40dvh;overflow:auto;}
+.studio-dialog-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;}.studio-dialog-actions button{min-width:96px;}.danger-action{background:#a93f39;color:#fff;border:1px solid #cb6a62;font-weight:650;}
+.studio-dialog button:focus-visible,.text-box-panel button:focus-visible{outline:2px solid #efc74e;outline-offset:3px;}
+.text-panel-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.text-panel-title .muted{margin:0;}.text-box-panel p{margin:0;}.text-box-list{display:grid;gap:6px;max-height:190px;overflow:auto;padding:2px;}.text-box-list:empty{display:none;}.text-box-list button{display:flex;align-items:center;text-align:left;gap:8px;min-width:0;padding:8px;}.text-box-list button.text-selected{border-color:#efc74e;background:#394b3b;box-shadow:inset 3px 0 #efc74e;}.text-box-index{font-size:11px;color:#efc74e;flex:none;}.text-box-preview{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.text-box-controls{display:grid;gap:10px;min-width:0;}.text-box-controls select{width:100%;min-width:0;}.text-box-controls .text-delete{color:#ffb4a8;}.text-box-controls textarea{text-transform:none;}

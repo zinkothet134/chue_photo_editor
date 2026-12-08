@@ -1,6 +1,7 @@
 import Konva from 'konva';
 import JSZip from 'jszip';
 import {renderExport,outputName} from './exportImage';
+import {getTextBoxes,textAttrs} from './textBoxes';
 function load(url){return new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(new Error('Unable to decode image'));image.src=url;});}
 export async function batchExport({stage,files,settings,initial,options,prefix,onProgress}){
   if(!files.length)throw new Error('Select at least one photo.');
@@ -20,7 +21,6 @@ export async function batchExport({stage,files,settings,initial,options,prefix,o
     if(!product)throw new Error('Select a loaded product photo before exporting.');
     const textGroup=copy.findOne('.batch-text-group');
     textGroup.destroyChildren();
-    const caption=new Konva.Text({width:900,offsetX:450,align:'center',fontFamily:'Myanmar Text, Pyidaungsu, Noto Sans Myanmar, sans-serif'});textGroup.add(caption);
     for(let i=0;i<files.length;i++){
       const f=files[i];onProgress(i,files.length,`Processing ${f.name}`);
       try{
@@ -29,7 +29,8 @@ export async function batchExport({stage,files,settings,initial,options,prefix,o
         const fit=Math.min(1080/image.width,1080/image.height),w=crop.width*fit,h=crop.height*fit;
         product.clearCache();product.setAttrs({image,crop,width:w,height:h,offsetX:w/2,offsetY:h/2,x:p.x,y:p.y,scaleX:p.scale,scaleY:p.scale,rotation:p.rotation,visible:p.showPhoto,filters:[]});
         if(p.brightness||p.contrast){product.cache({pixelRatio:Math.min(2,Math.max(1,image.width/w))});product.filters([Konva.Filters.Brighten,Konva.Filters.Contrast]);product.brightness(p.brightness/100);product.contrast(p.contrast);}
-        caption.setAttrs({text:p.caption,x:p.captionX,y:p.captionY,fontSize:p.captionSize,fill:p.captionColor,visible:!!p.showText&&!!p.caption});
+        textGroup.destroyChildren();
+        for(const box of getTextBoxes(p))textGroup.add(new Konva.Text(textAttrs(box,p.showText))); 
         copy.draw();
         const blob=await renderExport(copy,options);
         const base=[prefix.trim(),f.name.replace(/\.[^.]+$/,'')].filter(Boolean).join('-');let name=outputName(base,options.format),n=2;
